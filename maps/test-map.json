@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "name": "single-sector-hole-test",
+  "vertices": [
+    {
+      "id": "v0",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "v1",
+      "x": 20,
+      "y": 0
+    },
+    {
+      "id": "v2",
+      "x": 20,
+      "y": 20
+    },
+    {
+      "id": "v3",
+      "x": 0,
+      "y": 20
+    },
+    {
+      "id": "h0",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "id": "h1",
+      "x": 8,
+      "y": 12
+    },
+    {
+      "id": "h2",
+      "x": 12,
+      "y": 12
+    },
+    {
+      "id": "h3",
+      "x": 12,
+      "y": 8
+    }
+  ],
+  "sectors": [
+    {
+      "id": "sector0",
+      "floorHeight": 0,
+      "ceilingHeight": 4,
+      "floorMaterial": "stone_floor",
+      "ceilingMaterial": "stone_ceiling",
+      "lightLevel": 2
+    }
+  ],
+  "sidedefs": [
+    {
+      "id": "side0",
+      "sector": "sector0",
+      "upperMaterial": null,
+      "middleMaterial": "stone_wall",
+      "lowerMaterial": null,
+      "offsetX": 0,
+      "offsetY": 0
+    },
+    {
+      "id": "side1",
+      "sector": "sector0",
+      "upperMaterial": null,
+      "middleMaterial": "stone_wall",
+      "lowerMaterial": null,
+      "offsetX": 0,
+      "offsetY": 0
+    },
+    {
+      "id": "side2",
+      "sector": "sector0",
+      "upperMaterial": null,
+      "middleMaterial": "stone_wall",
+      "lowerMaterial": null,
+      "offsetX": 0,
+      "offsetY": 0
+    },
+    {
+      "id": "side3",
+      "sector": "sector0",
+      "upperMaterial": null,
+      "middleMaterial": "stone_wall",
+      "lowerMaterial": null,
+      "offsetX": 0,
+      "offsetY": 0
+    },
+    {
+      "id": "side4",
+      "sector": "sector0",
+      "upperMaterial": null,
+      "middleMaterial": "stone_wall",
+      "lowerMaterial": null,
+      "offsetX": 0,
+      "offsetY": 0
+    },
+    {
+      "id": "side5",
+      "sector": "sector0",
+      "upperMaterial": null,
+      "middleMaterial": "stone_wall",
+      "lowerMaterial": null,
+      "offsetX": 0,
+      "offsetY": 0
+    },
+    {
+      "id": "side6",
+      "sector": "sector0",
+      "upperMaterial": null,
+      "middleMaterial": "stone_wall",
+      "lowerMaterial": null,
+      "offsetX": 0,
+      "offsetY": 0
+    },
+    {
+      "id": "side7",
+      "sector": "sector0",
+      "upperMaterial": null,
+      "middleMaterial": "stone_wall",
+      "lowerMaterial": null,
+      "offsetX": 0,
+      "offsetY": 0
+    }
+  ],
+  "lines": [
+    {
+      "id": "line0",
+      "start": "v0",
+      "end": "v1",
+      "rightSide": null,
+      "leftSide": "side0",
+      "blocking": true,
+      "special": null,
+      "tag": 0
+    },
+    {
+      "id": "line1",
+      "start": "v1",
+      "end": "v2",
+      "rightSide": null,
+      "leftSide": "side1",
+      "blocking": true,
+      "special": null,
+      "tag": 0
+    },
+    {
+      "id": "line2",
+      "start": "v2",
+      "end": "v3",
+      "rightSide": null,
+      "leftSide": "side2",
+      "blocking": true,
+      "special": null,
+      "tag": 0
+    },
+    {
+      "id": "line3",
+      "start": "v3",
+      "end": "v0",
+      "rightSide": null,
+      "leftSide": "side3",
+      "blocking": true,
+      "special": null,
+      "tag": 0
+    },
+    {
+      "id": "line4",
+      "start": "h0",
+      "end": "h1",
+      "rightSide": null,
+      "leftSide": "side4",
+      "blocking": true,
+      "special": null,
+      "tag": 0
+    },
+    {
+      "id": "line5",
+      "start": "h1",
+      "end": "h2",
+      "rightSide": null,
+      "leftSide": "side5",
+      "blocking": true,
+      "special": null,
+      "tag": 0
+    },
+    {
+      "id": "line6",
+      "start": "h2",
+      "end": "h3",
+      "rightSide": null,
+      "leftSide": "side6",
+      "blocking": true,
+      "special": null,
+      "tag": 0
+    },
+    {
+      "id": "line7",
+      "start": "h3",
+      "end": "h0",
+      "rightSide": null,
+      "leftSide": "side7",
+      "blocking": true,
+      "special": null,
+      "tag": 0
+    }
+  ],
+  "materials": [
+    {
+      "id": "stone_wall",
+      "texture": "stone_wall",
+      "repeatX": 1,
+      "repeatY": 1
+    },
+    {
+      "id": "stone_floor",
+      "texture": "stone_floor",
+      "repeatX": 1,
+      "repeatY": 1
+    },
+    {
+      "id": "stone_ceiling",
+      "texture": "stone_ceiling",
+      "repeatX": 1,
+      "repeatY": 1
+    }
+  ],
+  "entities": [],
+  "lighting": {
+    "ambient": 0.22,
+    "directional": {
+      "x": -0.35,
+      "y": -0.45,
+      "z": 0.82,
+      "intensity": 1.5,
+      "color": "#3563ed"
+    }
+  },
+  "lights": [
+    {
+      "id": "test-lamp",
+      "x": 14,
+      "y": 15,
+      "z": 2.5,
+      "radius": 14,
+      "intensity": 2,
+      "color": "#ed3535"
+    },
+    {
+      "id": "test-lamp",
+      "x": 5,
+      "y": 15,
+      "z": 2.5,
+      "radius": 14,
+      "intensity": 2,
+      "color": "#35ed9e"
+    }
+  ]
+}

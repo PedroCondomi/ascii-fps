@@ -1,0 +1,211 @@
+
+{
+  "version": 1,
+  "name": "the-eightfold-keep",
+  "vertices": [
+    {"id": "v0", "x": 0, "y": 0},
+    {"id": "v1", "x": 12, "y": 1},
+    {"id": "v2", "x": 25, "y": 0},
+    {"id": "v3", "x": 1, "y": 13},
+    {"id": "v4", "x": 13, "y": 11},
+    {"id": "v5", "x": 24, "y": 14},
+    {"id": "v6", "x": 0, "y": 27},
+    {"id": "v7", "x": 11, "y": 25},
+    {"id": "v8", "x": 26, "y": 28}
+  ],
+  "sectors": [
+    {
+      "id": "sector0",
+      "floorHeight": 0,
+      "ceilingHeight": 4,
+      "floorMaterial": "stone_floor",
+      "ceilingMaterial": "stone_ceiling",
+      "lightLevel": 0.8
+    },
+    {
+      "id": "sector1",
+      "floorHeight": 0,
+      "ceilingHeight": 5,
+      "floorMaterial": "stone_floor",
+      "ceilingMaterial": "stone_ceiling",
+      "lightLevel": 0.65
+    },
+    {
+      "id": "sector2",
+      "floorHeight": 1,
+      "ceilingHeight": 4.5,
+      "floorMaterial": "stone_floor",
+      "ceilingMaterial": "stone_ceiling",
+      "lightLevel": 0.9
+    },
+    {
+      "id": "sector3",
+      "floorHeight": 0,
+      "ceilingHeight": 3.5,
+      "floorMaterial": "stone_floor",
+      "ceilingMaterial": "stone_ceiling",
+      "lightLevel": 0.5
+    },
+    {
+      "id": "sector4",
+      "floorHeight": -0.5,
+      "ceilingHeight": 4,
+      "floorMaterial": "stone_floor",
+      "ceilingMaterial": "stone_ceiling",
+      "lightLevel": 0.75
+    },
+    {
+      "id": "sector5",
+      "floorHeight": 0,
+      "ceilingHeight": 6,
+      "floorMaterial": "stone_floor",
+      "ceilingMaterial": "stone_ceiling",
+      "lightLevel": 1.0
+    },
+    {
+      "id": "sector6",
+      "floorHeight": 1,
+      "ceilingHeight": 5,
+      "floorMaterial": "stone_floor",
+      "ceilingMaterial": "stone_ceiling",
+      "lightLevel": 0.6
+    },
+    {
+      "id": "sector7",
+      "floorHeight": 0,
+      "ceilingHeight": 4.5,
+      "floorMaterial": "stone_floor",
+      "ceilingMaterial": "stone_ceiling",
+      "lightLevel": 0.85
+    }
+  ],
+  "sidedefs": [
+    {"id":"side0","sector":"sector0","upperMaterial":"stone_wall","middleMaterial":"stone_wall","lowerMaterial":"stone_wall","offsetX":0,"offsetY":0},
+    {"id":"side1","sector":"sector0","upperMaterial":"stone_wall","middleMaterial":"stone_wall","lowerMaterial":"stone_wall","offsetX":0,"offsetY":0},
+    {"id":"side2","sector":"sector3","upperMaterial":"stone_wall","middleMaterial":"stone_wall","lowerMaterial":"stone_wall","offsetX":0,"offsetY":0},
+    {"id":"side3","sector":"sector0","upperMaterial":"stone_wall","middleMaterial":"stone_wall","lowerMaterial":"stone_wall","offsetX":0,"offsetY":0},
+    {"id":"side4","sector":"sector1","upperMaterial":"stone_wall","middleMaterial":"stone_wall","lowerMaterial":"stone_wall","offsetX":0,"offsetY":0},
+    {"id":"side5","sector":"sector1","upperMaterial":"stone_wall","middleMaterial":"stone_wall","lowerMaterial":"stone_wall","offsetX":0,"offsetY":0},
+    {"id":"side6","sector":"sector4","upperMaterial":"stone_wall","middleMaterial":"stone_wall","lowerMaterial":"stone_wall","offsetX":0,"offsetY":0},
+    {"id":"side7","sector":"sector1","upperMaterial":"stone_wall","middleMaterial":"stone_wall","lowerMaterial":"stone_wall","offsetX":0,"offsetY":0},
+    {"id":"side8","sector":"sector2","upperMaterial":"stone_wall","middleMaterial":"stone_wall","lowerMaterial":"stone_wall","offsetX":0,"offsetY":0},
+    {"id":"side9","sector":"sector2","upperMaterial":"stone_wall","middleMaterial":"stone_wall","lowerMaterial":"stone_wall","offsetX":0,"offsetY":0},
+    {"id":"side10","sector":"sector2","upperMaterial":"stone_wall","middleMaterial":"stone_wall","lowerMaterial":"stone_wall","offsetX":0,"offsetY":0},
+    {"id":"side11","sector":"sector3","upperMaterial":"stone_wall","middleMaterial":"stone_wall","lowerMaterial":"stone_wall","offsetX":0,"offsetY":0},
+    {"id":"side12","sector":"sector3","upperMaterial":"stone_wall","middleMaterial":"stone_wall","lowerMaterial":"stone_wall","offsetX":0,"offsetY":0},
+    {"id":"side13","sector":"sector6","upperMaterial":"stone_wall","middleMaterial":"stone_wall","lowerMaterial":"stone_wall","offsetX":0,"offsetY":0},
+    {"id":"side14","sector":"sector4","upperMaterial":"stone_wall","middleMaterial":"stone_wall","lowerMaterial":"stone_wall","offsetX":0,"offsetY":0},
+    {"id":"side15","sector":"sector7","upperMaterial":"stone_wall","middleMaterial":"stone_wall","lowerMaterial":"stone_wall","offsetX":0,"offsetY":0},
+    {"id":"side16","sector":"sector4","upperMaterial":"stone_wall","middleMaterial":"stone_wall","lowerMaterial":"stone_wall","offsetX":0,"offsetY":0},
+    {"id":"side17","sector":"sector5","upperMaterial":"stone_wall","middleMaterial":"stone_wall","lowerMaterial":"stone_wall","offsetX":0,"offsetY":0},
+    {"id":"side18","sector":"sector5","upperMaterial":"stone_wall","middleMaterial":"stone_wall","lowerMaterial":"stone_wall","offsetX":0,"offsetY":0},
+    {"id":"side19","sector":"sector5","upperMaterial":"stone_wall","middleMaterial":"stone_wall","lowerMaterial":"stone_wall","offsetX":0,"offsetY":0},
+    {"id":"side20","sector":"sector6","upperMaterial":"stone_wall","middleMaterial":"stone_wall","lowerMaterial":"stone_wall","offsetX":0,"offsetY":0},
+    {"id":"side21","sector":"sector6","upperMaterial":"stone_wall","middleMaterial":"stone_wall","lowerMaterial":"stone_wall","offsetX":0,"offsetY":0},
+    {"id":"side22","sector":"sector7","upperMaterial":"stone_wall","middleMaterial":"stone_wall","lowerMaterial":"stone_wall","offsetX":0,"offsetY":0},
+    {"id":"side23","sector":"sector7","upperMaterial":"stone_wall","middleMaterial":"stone_wall","lowerMaterial":"stone_wall","offsetX":0,"offsetY":0}
+  ],
+  "lines": [
+    {
+      "id":"line0","start":"v0","end":"v1",
+      "rightSide":null,"leftSide":"side0",
+      "blocking":true,"special":null,"tag":0
+    },
+    {
+      "id":"line1","start":"v1","end":"v4",
+      "rightSide":"side2","leftSide":"side1",
+      "blocking":false,"special":null,"tag":0
+    },
+    {
+      "id":"line2","start":"v4","end":"v0",
+      "rightSide":"side4","leftSide":"side3",
+      "blocking":false,"special":null,"tag":0
+    },
+    {
+      "id":"line3","start":"v4","end":"v3",
+      "rightSide":"side6","leftSide":"side5",
+      "blocking":false,"special":null,"tag":0
+    },
+    {
+      "id":"line4","start":"v3","end":"v0",
+      "rightSide":null,"leftSide":"side7",
+      "blocking":true,"special":null,"tag":0
+    },
+    {
+      "id":"line5","start":"v1","end":"v2",
+      "rightSide":null,"leftSide":"side8",
+      "blocking":true,"special":null,"tag":0
+    },
+    {
+      "id":"line6","start":"v2","end":"v5",
+      "rightSide":null,"leftSide":"side9",
+      "blocking":true,"special":null,"tag":0
+    },
+    {
+      "id":"line7","start":"v5","end":"v1",
+      "rightSide":"side11","leftSide":"side10",
+      "blocking":false,"special":null,"tag":0
+    },
+    {
+      "id":"line8","start":"v5","end":"v4",
+      "rightSide":"side13","leftSide":"side12",
+      "blocking":false,"special":null,"tag":0
+    },
+    {
+      "id":"line9","start":"v4","end":"v7",
+      "rightSide":"side15","leftSide":"side14",
+      "blocking":false,"special":null,"tag":0
+    },
+    {
+      "id":"line10","start":"v7","end":"v3",
+      "rightSide":"side17","leftSide":"side16",
+      "blocking":false,"special":null,"tag":0
+    },
+    {
+      "id":"line11","start":"v7","end":"v6",
+      "rightSide":null,"leftSide":"side18",
+      "blocking":true,"special":null,"tag":0
+    },
+    {
+      "id":"line12","start":"v6","end":"v3",
+      "rightSide":null,"leftSide":"side19",
+      "blocking":true,"special":null,"tag":0
+    },
+    {
+      "id":"line13","start":"v5","end":"v8",
+      "rightSide":null,"leftSide":"side20",
+      "blocking":true,"special":null,"tag":0
+    },
+    {
+      "id":"line14","start":"v8","end":"v4",
+      "rightSide":"side22","leftSide":"side21",
+      "blocking":false,"special":null,"tag":0
+    },
+    {
+      "id":"line15","start":"v8","end":"v7",
+      "rightSide":null,"leftSide":"side23",
+      "blocking":true,"special":null,"tag":0
+    }
+  ],
+  "materials": [
+    {
+      "id":"stone_wall",
+      "texture":"stone_wall",
+      "repeatX":1,
+      "repeatY":1
+    },
+    {
+      "id":"stone_floor",
+      "texture":"stone_floor",
+      "repeatX":1,
+      "repeatY":1
+    },
+    {
+      "id":"stone_ceiling",
+      "texture":"stone_ceiling",
+      "repeatX":1,
+      "repeatY":1
+    }
+  ],
+  "entities": []
+}

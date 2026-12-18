@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ASCII DOOM Engine · Renderer 2.5D</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <main class="page">
+        <header class="page__header">
+            <div>
+                <p class="eyebrow">ASCII DOOM ENGINE</p>
+                <h1>Renderizador 2.5D</h1>
+                <p class="subtitle">Proyección ASCII de geometría preparada mediante BSP y subsectors.</p>
+            </div>
+        </header>
+        <div class="dashboard-grid">
+            <section class="panel panel--renderer">
+                <h2>Renderizador ASCII 2.5D</h2>
+                <canvas id="ascii-screen" aria-label="Vista de primera persona ASCII"></canvas>
+                <p id="controls-info" class="controls-info"></p>
+                <p id="render-info" class="render-info">Preparando renderizador...</p>
+            </section>
+            <section class="panel panel--bsp">
+                <h2>Minimapa de depuración BSP</h2>
+                <div id="bsp-debug-container"></div>
+            </section>
+            <section class="panel panel--profiler">
+                <h2>Profiler / rendimiento</h2>
+                <div id="performance-profiler"></div>
+            </section>
+            <section class="panel panel--data">
+                <h2>Datos y validaciones</h2>
+                <pre id="output">Construyendo geometría...</pre>
+            </section>
+        </div>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+</body>
+</html>

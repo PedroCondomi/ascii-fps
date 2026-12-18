@@ -1,0 +1,125 @@
+
+{
+  "version": 1,
+  "name": "three-sector-portal-test",
+  "vertices": [
+    {"id":"v0","x":0,"y":0},
+    {"id":"v1","x":10,"y":0},
+    {"id":"v2","x":20,"y":0},
+    {"id":"v3","x":30,"y":0},
+    {"id":"v4","x":30,"y":10},
+    {"id":"v5","x":20,"y":10},
+    {"id":"v6","x":10,"y":10},
+    {"id":"v7","x":0,"y":10},
+
+    {"id":"a0","x":10,"y":4},
+    {"id":"a1","x":10,"y":6},
+    {"id":"b0","x":20,"y":4},
+    {"id":"b1","x":20,"y":6}
+  ],
+  "sectors": [
+    {
+      "id":"sector0",
+      "floorHeight":0,
+      "ceilingHeight":4,
+      "floorMaterial":"stone_floor",
+      "ceilingMaterial":"stone_ceiling",
+      "lightLevel":0.8
+    },
+    {
+      "id":"sector1",
+      "floorHeight":0,
+      "ceilingHeight":4,
+      "floorMaterial":"stone_floor",
+      "ceilingMaterial":"stone_ceiling",
+      "lightLevel":0.7
+    },
+    {
+      "id":"sector2",
+      "floorHeight":1,
+      "ceilingHeight":3,
+      "floorMaterial":"raised_floor",
+      "ceilingMaterial":"low_ceiling",
+      "lightLevel":0.6
+    }
+  ],
+  "sidedefs": [
+    {"id":"side0","sector":"sector0","upperMaterial":null,"middleMaterial":"stone_wall","lowerMaterial":null,"offsetX":0,"offsetY":0},
+    {"id":"side1","sector":"sector1","upperMaterial":null,"middleMaterial":"stone_wall","lowerMaterial":null,"offsetX":0,"offsetY":0},
+    {"id":"side2","sector":"sector2","upperMaterial":null,"middleMaterial":"stone_wall","lowerMaterial":null,"offsetX":0,"offsetY":0},
+    {"id":"side3","sector":"sector2","upperMaterial":null,"middleMaterial":"stone_wall","lowerMaterial":null,"offsetX":0,"offsetY":0},
+    {"id":"side4","sector":"sector2","upperMaterial":null,"middleMaterial":"stone_wall","lowerMaterial":null,"offsetX":0,"offsetY":0},
+    {"id":"side5","sector":"sector1","upperMaterial":null,"middleMaterial":"stone_wall","lowerMaterial":null,"offsetX":0,"offsetY":0},
+    {"id":"side6","sector":"sector0","upperMaterial":null,"middleMaterial":"stone_wall","lowerMaterial":null,"offsetX":0,"offsetY":0},
+    {"id":"side7","sector":"sector0","upperMaterial":null,"middleMaterial":"stone_wall","lowerMaterial":null,"offsetX":0,"offsetY":0},
+
+    {"id":"side8","sector":"sector0","upperMaterial":null,"middleMaterial":"stone_wall","lowerMaterial":null,"offsetX":0,"offsetY":0},
+    {"id":"side9","sector":"sector1","upperMaterial":null,"middleMaterial":"stone_wall","lowerMaterial":null,"offsetX":0,"offsetY":0},
+
+    {"id":"side10","sector":"sector0","upperMaterial":null,"middleMaterial":null,"lowerMaterial":null,"offsetX":0,"offsetY":0},
+    {"id":"side11","sector":"sector1","upperMaterial":null,"middleMaterial":null,"lowerMaterial":null,"offsetX":0,"offsetY":0},
+
+    {"id":"side12","sector":"sector0","upperMaterial":null,"middleMaterial":"stone_wall","lowerMaterial":null,"offsetX":0,"offsetY":0},
+    {"id":"side13","sector":"sector1","upperMaterial":null,"middleMaterial":"stone_wall","lowerMaterial":null,"offsetX":0,"offsetY":0},
+
+    {"id":"side14","sector":"sector1","upperMaterial":null,"middleMaterial":"stone_wall","lowerMaterial":null,"offsetX":0,"offsetY":0},
+    {"id":"side15","sector":"sector2","upperMaterial":null,"middleMaterial":"stone_wall","lowerMaterial":null,"offsetX":0,"offsetY":0},
+
+    {"id":"side16","sector":"sector1","upperMaterial":null,"middleMaterial":null,"lowerMaterial":null,"offsetX":0,"offsetY":0},
+    {"id":"side17","sector":"sector2","upperMaterial":null,"middleMaterial":null,"lowerMaterial":null,"offsetX":0,"offsetY":0},
+
+    {"id":"side18","sector":"sector1","upperMaterial":null,"middleMaterial":"stone_wall","lowerMaterial":null,"offsetX":0,"offsetY":0},
+    {"id":"side19","sector":"sector2","upperMaterial":null,"middleMaterial":"stone_wall","lowerMaterial":null,"offsetX":0,"offsetY":0}
+  ],
+  "lines": [
+    {"id":"line0","start":"v0","end":"v1","rightSide":null,"leftSide":"side0","blocking":true,"special":null,"tag":0},
+    {"id":"line1","start":"v1","end":"v2","rightSide":null,"leftSide":"side1","blocking":true,"special":null,"tag":0},
+    {"id":"line2","start":"v2","end":"v3","rightSide":null,"leftSide":"side2","blocking":true,"special":null,"tag":0},
+    {"id":"line3","start":"v3","end":"v4","rightSide":null,"leftSide":"side3","blocking":true,"special":null,"tag":0},
+    {"id":"line4","start":"v4","end":"v5","rightSide":null,"leftSide":"side4","blocking":true,"special":null,"tag":0},
+    {"id":"line5","start":"v5","end":"v6","rightSide":null,"leftSide":"side5","blocking":true,"special":null,"tag":0},
+    {"id":"line6","start":"v6","end":"v7","rightSide":null,"leftSide":"side6","blocking":true,"special":null,"tag":0},
+    {"id":"line7","start":"v7","end":"v0","rightSide":null,"leftSide":"side7","blocking":true,"special":null,"tag":0},
+
+    {"id":"line8","start":"v6","end":"a1","rightSide":"side8","leftSide":"side9","blocking":true,"special":null,"tag":0},
+    {"id":"line9","start":"a1","end":"a0","rightSide":"side10","leftSide":"side11","blocking":false,"special":null,"tag":0},
+    {"id":"line10","start":"a0","end":"v1","rightSide":"side12","leftSide":"side13","blocking":true,"special":null,"tag":0},
+
+    {"id":"line11","start":"v5","end":"b1","rightSide":"side14","leftSide":"side15","blocking":true,"special":null,"tag":0},
+    {"id":"line12","start":"b1","end":"b0","rightSide":"side16","leftSide":"side17","blocking":false,"special":null,"tag":0},
+    {"id":"line13","start":"b0","end":"v2","rightSide":"side18","leftSide":"side19","blocking":true,"special":null,"tag":0}
+  ],
+  "materials": [
+    {
+      "id":"stone_wall",
+      "texture":"stone_wall",
+      "repeatX":1,
+      "repeatY":1
+    },
+    {
+      "id":"stone_floor",
+      "texture":"stone_floor",
+      "repeatX":1,
+      "repeatY":1
+    },
+    {
+      "id":"stone_ceiling",
+      "texture":"stone_ceiling",
+      "repeatX":1,
+      "repeatY":1
+    },
+    {
+      "id":"raised_floor",
+      "texture":"raised_floor",
+      "repeatX":1,
+      "repeatY":1
+    },
+    {
+      "id":"low_ceiling",
+      "texture":"low_ceiling",
+      "repeatX":1,
+      "repeatY":1
+    }
+  ],
+  "entities": []
+}
