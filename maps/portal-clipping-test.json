@@ -998,5 +998,16 @@
       "repeatY": 1
     }
   ],
-  "entities": []
+  "entities": [],
+  "lights": [
+    {
+      "id": "test-lamp",
+      "x": 15,
+      "y": 8,
+      "z": 2.5,
+      "radius": 25,
+      "intensity": 4,
+      "color": "#ed3535"
+    }
+  ]
 }

@@ -18,9 +18,10 @@ const output = document.querySelector("#output");
 
 const PLAYER_LIGHT_CONFIG = Object.freeze({
     heightOffset: 0.2,
-    radius: 10,
-    intensity: 2,
-    color: "#ffbd80"
+    radius: 7,
+    intensity: 0.8,
+    color: "#FFFFFF",
+    shadows: true
 });
 
 /**
@@ -371,7 +372,8 @@ async function initialize() {
                 z: initialCamera.z + PLAYER_LIGHT_CONFIG.heightOffset,
                 radius: PLAYER_LIGHT_CONFIG.radius,
                 intensity: PLAYER_LIGHT_CONFIG.intensity,
-                color: PLAYER_LIGHT_CONFIG.color
+                color: PLAYER_LIGHT_CONFIG.color,
+                shadows: PLAYER_LIGHT_CONFIG.shadows
             })
             : null;
 

@@ -4,6 +4,9 @@ import { getAsciiTextureIndex } from "./ascii-textures.js";
 const NEAR_CLIP = 0.05;
 const GEOMETRY_EPSILON = 1e-7;
 const DEPTH_EPSILON = 1e-4;
+const SHADOW_RAY_EPSILON = 1e-4;
+const SHADOW_CANDIDATE_CELL_SIZE = 2;
+const SHADOW_CANDIDATE_MARGIN = SHADOW_CANDIDATE_CELL_SIZE * 1.5;
 
 const ASCII_STYLE = Object.freeze({
     wallChar: "#".charCodeAt(0),
@@ -41,7 +44,6 @@ export function createRenderer25D(map, topology, bspTree, subsectorGeometry, vie
     const height = viewport.height;
     const cellAspect = viewport.cellAspect ?? 0.55;
     const frame = createAsciiFrameBuffer(width, height);
-    const lighting = prepareLighting(map.lighting, map.lights);
     if (!(textureLibrary instanceof Map)) {
         throw new Error("La biblioteca de texturas debe ser un Map preparado por loadAsciiTextures().");
     }
@@ -50,6 +52,10 @@ export function createRenderer25D(map, topology, bspTree, subsectorGeometry, vie
     const sidedefById = new Map(map.sidedefs.map(side => [side.id, side]));
     const lineById = new Map(map.lines.map(line => [line.id, line]));
     const vertexById = new Map(map.vertices.map(vertex => [vertex.id, vertex]));
+    const shadowOccluders = buildShadowOccluders(
+        map, sectorById, sidedefById, vertexById
+    );
+    const lighting = prepareLighting(map.lighting, map.lights, shadowOccluders);
     const materialIdByName = new Map();
     const surfaceTable = [null];
     let nextSurfaceId = 1;
@@ -207,20 +213,20 @@ export function createRenderer25D(map, topology, bspTree, subsectorGeometry, vie
     return {
         render,
         setLights(lights) {
-            lighting.lights = preparePointLights(lights);
+            lighting.lights = preparePointLights(lights, shadowOccluders);
         },
         addLight(light) {
             if (lighting.lights.length >= 32) {
                 throw new Error("El renderer admite hasta 32 luces puntuales por mapa.");
             }
             const index = lighting.lights.length;
-            lighting.lights.push(preparePointLight(light, index, {}));
+            lighting.lights.push(preparePointLight(light, index, {}, shadowOccluders));
             return index;
         },
         updateLight(index, light) {
             const target = lighting.lights[index];
             if (!target) throw new Error(`No existe una luz puntual en el índice ${index}.`);
-            preparePointLight(light, index, target);
+            preparePointLight(light, index, target, shadowOccluders);
         },
         updateLightPosition(index, x, y, z) {
             const target = lighting.lights[index];
@@ -231,6 +237,7 @@ export function createRenderer25D(map, topology, bspTree, subsectorGeometry, vie
             target.x = x;
             target.y = y;
             target.z = z;
+            updateShadowCandidates(target, shadowOccluders, false);
         },
         frame,
         stats,
@@ -242,7 +249,7 @@ export function createRenderer25D(map, topology, bspTree, subsectorGeometry, vie
     };
 }
 
-function prepareLighting(settings = {}, lights = []) {
+function prepareLighting(settings = {}, lights = [], shadowOccluders = []) {
     settings ??= {};
     if (typeof settings !== "object" || Array.isArray(settings)) {
         throw new Error('"lighting" debe ser un objeto.');
@@ -298,11 +305,11 @@ function prepareLighting(settings = {}, lights = []) {
         directionalRed,
         directionalGreen,
         directionalBlue,
-        lights: preparePointLights(lights)
+        lights: preparePointLights(lights, shadowOccluders)
     };
 }
 
-function preparePointLights(lights = []) {
+function preparePointLights(lights = [], shadowOccluders = []) {
     if (!Array.isArray(lights)) {
         throw new Error('"lights" debe ser un array.');
     }
@@ -310,10 +317,12 @@ function preparePointLights(lights = []) {
         throw new Error("El renderer admite hasta 32 luces puntuales por mapa.");
     }
 
-    return lights.map((light, index) => preparePointLight(light, index, {}));
+    return lights.map((light, index) =>
+        preparePointLight(light, index, {}, shadowOccluders)
+    );
 }
 
-function preparePointLight(light, index, target) {
+function preparePointLight(light, index, target, shadowOccluders = []) {
     if (!light || !Number.isFinite(light.x) || !Number.isFinite(light.y) ||
         !Number.isFinite(light.z) || !Number.isFinite(light.radius) || light.radius <= 0 ||
         !Number.isFinite(light.intensity) || light.intensity < 0 || light.intensity > 4) {
@@ -331,7 +340,166 @@ function preparePointLight(light, index, target) {
     target.red = ((color >> 16) & 255) / 255;
     target.green = ((color >> 8) & 255) / 255;
     target.blue = (color & 255) / 255;
+    target.castsShadows = light.shadows !== false;
+    target.shadowOccluders = target.castsShadows
+        ? collectShadowCandidates(target, shadowOccluders)
+        : [];
+    target.shadowCellX = Math.floor(target.x / SHADOW_CANDIDATE_CELL_SIZE);
+    target.shadowCellY = Math.floor(target.y / SHADOW_CANDIDATE_CELL_SIZE);
     return target;
+}
+
+function buildShadowOccluders(map, sectorById, sidedefById, vertexById) {
+    const result = [];
+
+    for (const line of map.lines) {
+        const start = vertexById.get(line.start);
+        const end = vertexById.get(line.end);
+        if (!start || !end) continue;
+
+        const dx = end.x - start.x;
+        const dy = end.y - start.y;
+        if (dx * dx + dy * dy <= 1e-12) continue;
+
+        const leftSide = line.leftSide ? sidedefById.get(line.leftSide) : null;
+        const rightSide = line.rightSide ? sidedefById.get(line.rightSide) : null;
+        const leftSector = leftSide ? sectorById.get(leftSide.sector) : null;
+        const rightSector = rightSide ? sectorById.get(rightSide.sector) : null;
+        const front = leftSector ?? rightSector;
+        if (!front) continue;
+
+        const ranges = [];
+        if (!leftSector || !rightSector) {
+            ranges.push({ low: front.floorHeight, high: front.ceilingHeight });
+        } else {
+            const minFloor = Math.min(leftSector.floorHeight, rightSector.floorHeight);
+            const maxFloor = Math.max(leftSector.floorHeight, rightSector.floorHeight);
+            const minCeiling = Math.min(leftSector.ceilingHeight, rightSector.ceilingHeight);
+            const maxCeiling = Math.max(leftSector.ceilingHeight, rightSector.ceilingHeight);
+            const openLow = maxFloor;
+            const openHigh = minCeiling;
+
+            if (openHigh - openLow <= GEOMETRY_EPSILON) {
+                // Cuando los sectores no comparten una abertura, cada lado
+                // aporta su propio tramo sólido. No rellenamos el posible
+                // hueco vertical entre sectores que no se superponen.
+                ranges.push(
+                    { low: leftSector.floorHeight, high: leftSector.ceilingHeight },
+                    { low: rightSector.floorHeight, high: rightSector.ceilingHeight }
+                );
+            } else {
+                if (maxFloor - minFloor > GEOMETRY_EPSILON) {
+                    ranges.push({ low: minFloor, high: maxFloor });
+                }
+                if (maxCeiling - minCeiling > GEOMETRY_EPSILON) {
+                    ranges.push({ low: minCeiling, high: maxCeiling });
+                }
+            }
+        }
+
+        const validRanges = ranges.filter(range => range.high - range.low > GEOMETRY_EPSILON);
+        if (validRanges.length === 0) continue;
+
+        result.push({
+            ax: start.x,
+            ay: start.y,
+            dx,
+            dy,
+            minX: Math.min(start.x, end.x),
+            maxX: Math.max(start.x, end.x),
+            minY: Math.min(start.y, end.y),
+            maxY: Math.max(start.y, end.y),
+            ranges: validRanges
+        });
+    }
+
+    return result;
+}
+
+function collectShadowCandidates(light, occluders) {
+    const reach = light.radius + SHADOW_CANDIDATE_MARGIN;
+    const minX = light.x - reach;
+    const maxX = light.x + reach;
+    const minY = light.y - reach;
+    const maxY = light.y + reach;
+    const candidates = [];
+
+    for (let i = 0; i < occluders.length; i++) {
+        const wall = occluders[i];
+        if (
+            wall.maxX < minX || wall.minX > maxX ||
+            wall.maxY < minY || wall.minY > maxY
+        ) continue;
+        candidates.push(wall);
+    }
+
+    return candidates;
+}
+
+function updateShadowCandidates(light, occluders, force) {
+    if (!light.castsShadows) return;
+
+    const cellX = Math.floor(light.x / SHADOW_CANDIDATE_CELL_SIZE);
+    const cellY = Math.floor(light.y / SHADOW_CANDIDATE_CELL_SIZE);
+    if (!force && cellX === light.shadowCellX && cellY === light.shadowCellY) return;
+
+    light.shadowOccluders = collectShadowCandidates(light, occluders);
+    light.shadowCellX = cellX;
+    light.shadowCellY = cellY;
+}
+
+function isOccludedByWall(light, x, y, z) {
+    const rayX = x - light.x;
+    const rayY = y - light.y;
+    const rayZ = z - light.z;
+    const rayMinX = Math.min(light.x, x) - GEOMETRY_EPSILON;
+    const rayMaxX = Math.max(light.x, x) + GEOMETRY_EPSILON;
+    const rayMinY = Math.min(light.y, y) - GEOMETRY_EPSILON;
+    const rayMaxY = Math.max(light.y, y) + GEOMETRY_EPSILON;
+    const rayMinZ = Math.min(light.z, z) - GEOMETRY_EPSILON;
+    const rayMaxZ = Math.max(light.z, z) + GEOMETRY_EPSILON;
+    const candidates = light.shadowOccluders;
+
+    for (let i = 0; i < candidates.length; i++) {
+        const wall = candidates[i];
+        if (
+            wall.maxX < rayMinX || wall.minX > rayMaxX ||
+            wall.maxY < rayMinY || wall.minY > rayMaxY
+        ) continue;
+
+        const ranges = wall.ranges;
+        let verticalOverlap = false;
+        for (let rangeIndex = 0; rangeIndex < ranges.length; rangeIndex++) {
+            const range = ranges[rangeIndex];
+            if (range.high >= rayMinZ && range.low <= rayMaxZ) {
+                verticalOverlap = true;
+                break;
+            }
+        }
+        if (!verticalOverlap) continue;
+
+        const denominator = rayX * wall.dy - rayY * wall.dx;
+        if (Math.abs(denominator) <= 1e-10) continue;
+
+        const offsetX = wall.ax - light.x;
+        const offsetY = wall.ay - light.y;
+        const t = (offsetX * wall.dy - offsetY * wall.dx) / denominator;
+        if (t <= SHADOW_RAY_EPSILON || t >= 1 - SHADOW_RAY_EPSILON) continue;
+
+        const u = (offsetX * rayY - offsetY * rayX) / denominator;
+        if (u < -GEOMETRY_EPSILON || u > 1 + GEOMETRY_EPSILON) continue;
+
+        const hitZ = light.z + rayZ * t;
+        for (let rangeIndex = 0; rangeIndex < ranges.length; rangeIndex++) {
+            const range = ranges[rangeIndex];
+            if (hitZ >= range.low - GEOMETRY_EPSILON &&
+                hitZ <= range.high + GEOMETRY_EPSILON) {
+                return true;
+            }
+        }
+    }
+
+    return false;
 }
 
 function parseColor(value) {
@@ -396,6 +564,8 @@ function applyLighting(baseColor, x, y, z, surfaceLighting, lighting) {
         const diffuse = normalDistance * inverseDistance;
         const falloff = 1 - distance * light.inverseRadius;
         const strength = diffuse * falloff * falloff * light.intensity * sectorLight;
+        if (strength <= 1e-5) continue;
+        if (light.castsShadows && isOccludedByWall(light, x, y, z)) continue;
         redLight += strength * light.red;
         greenLight += strength * light.green;
         blueLight += strength * light.blue;

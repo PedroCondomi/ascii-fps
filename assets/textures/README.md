@@ -58,7 +58,8 @@ La iluminación se configura opcionalmente en el JSON del mapa:
       "x": 14, "y": 15, "z": 2.5,
       "radius": 7,
       "intensity": 1.5,
-      "color": "#FFD08A"
+      "color": "#FFD08A",
+      "shadows": true
     }
   ]
 }
@@ -67,5 +68,8 @@ La iluminación se configura opcionalmente en el JSON del mapa:
 - `ambient` define la luz base (0 a 1).
 - `directional` define la dirección hacia la fuente direccional, su intensidad y color. Puede ser `null` para desactivarla.
 - `lights` contiene hasta 32 luces puntuales con posición 3D, radio, intensidad (0 a 4) y color.
-- Las luces puntuales se evalúan por celda visible con atenuación cuadrática y componente difusa según la normal de la superficie. Por ahora no generan sombras.
-- Durante la ejecución se pueden reemplazar con `renderer.setLights(nuevasLuces)` o modificar una fuente existente con `renderer.updateLight(indice, luz)`, sin reconstruir el BSP ni las texturas. `updateLight` actualiza la estructura preparada en el lugar, evitando crear un array nuevo en cada frame.
+- `shadows` es opcional y por defecto vale `true`. Con `false`, la luz atraviesa la geometría y no genera sombras.
+- Las luces puntuales se evalúan por celda visible con atenuación cuadrática y componente difusa según la normal de la superficie. Las sombras se calculan contra los segmentos verticales opacos derivados de los linedefs y de las alturas de los sectores. Los portales abiertos dejan pasar la luz; los tramos superiores e inferiores de un portal bloquean según su altura.
+- La aceleración de sombras mantiene una lista local de posibles paredes por luz y la renueva al cambiar de zona, evitando consultar todos los linedefs por cada carácter.
+- La luz direccional todavía no genera sombras.
+- Durante la ejecución se pueden reemplazar las luces con `renderer.setLights(nuevasLuces)` o modificar una fuente existente con `renderer.updateLight(indice, luz)`, sin reconstruir el BSP ni las texturas. `updateLight` actualiza la estructura preparada en el lugar, evitando crear un array nuevo en cada frame. `renderer.updateLightPosition(indice, x, y, z)` mueve una luz sin recrear su configuración.

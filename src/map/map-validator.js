@@ -146,6 +146,9 @@ function validateLighting(map, errors) {
                 (typeof light.color !== "string" || !/^#[0-9a-fA-F]{6}$/.test(light.color))) {
                 errors.push(`El color de la luz puntual ${index} debe usar formato #RRGGBB.`);
             }
+            if (light?.shadows !== undefined && typeof light.shadows !== "boolean") {
+                errors.push(`lights[${index}].shadows debe ser booleano (true/false).`);
+            }
         }
     }
 }

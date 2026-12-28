@@ -243,21 +243,12 @@
   "lights": [
     {
       "id": "test-lamp",
-      "x": 14,
+      "x": 11,
       "y": 15,
       "z": 2.5,
-      "radius": 14,
-      "intensity": 2,
+      "radius": 20,
+      "intensity": 3,
       "color": "#ed3535"
-    },
-    {
-      "id": "test-lamp",
-      "x": 5,
-      "y": 15,
-      "z": 2.5,
-      "radius": 14,
-      "intensity": 2,
-      "color": "#35ed9e"
     }
   ]
 }
